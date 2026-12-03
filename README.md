@@ -10,7 +10,8 @@ Install Claude Code, sign in, and tell Claude:
 
 ## What's inside
 
-- `CLAUDE.md`: my working style, loaded in every session.
+- `CLAUDE.md`: my working style, loaded in every session. Each rule lives in its own file that `CLAUDE.md` imports.
+- `english-coaching.md`: how Claude coaches my English on every message.
 - `plugins.txt`: plugins to install, one `plugin@marketplace` per line.
 - `marketplaces.txt`: where those plugins come from, one `name owner/repo` per line.
 - `setup.sh`: adds the marketplaces, installs the plugins and links `CLAUDE.md` from `~/.claude/CLAUDE.md`. Safe to run again.
