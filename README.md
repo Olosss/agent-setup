@@ -1,0 +1,21 @@
+# agent-setup
+
+My Claude Code setup: working style and plugins, the same on every computer.
+
+## New computer
+
+Install Claude Code, sign in, and tell Claude:
+
+> Set me up from https://github.com/Olosss/agent-setup and follow its SETUP.md.
+
+## What's inside
+
+- `CLAUDE.md`: my working style, loaded in every session.
+- `plugins.txt`: plugins to install, one `plugin@marketplace` per line.
+- `marketplaces.txt`: where those plugins come from, one `name owner/repo` per line.
+- `setup.sh`: adds the marketplaces, installs the plugins and links `CLAUDE.md` from `~/.claude/CLAUDE.md`. Safe to run again.
+- `SETUP.md`: the steps Claude follows on a new computer.
+
+## Changing the setup
+
+Edit the files and push. On each computer, tell Claude "update my setup".
