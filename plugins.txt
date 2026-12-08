@@ -3,4 +3,4 @@ pr-review-toolkit@claude-plugins-official
 context7@claude-plugins-official
 typescript-lsp@claude-plugins-official
 commit-commands@claude-plugins-official
-github@claude-plugins-official
+claude-md-management@claude-plugins-official

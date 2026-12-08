@@ -18,6 +18,7 @@ Claude does the rest itself. At the end it gives you a short list of logins, one
 - `english-coaching.md`: how Claude coaches my English on every message.
 - `plugins.txt`: plugins to install, one `plugin@marketplace` per line.
 - `marketplaces.txt`: where those plugins come from, one `name owner/repo` per line.
+- `profiles/<name>.txt`: extra plugins for one kind of project, enabled only in that project's folder. Run `bash ~/agent-setup/setup.sh --profile <name>` from the project's folder, or tell Claude "use my <name> profile here".
 - `setup.sh`: adds the marketplaces, installs the plugins and links `CLAUDE.md` from `~/.claude/CLAUDE.md`. Safe to run again.
 - `SETUP.md`: the steps Claude follows on a new computer.
 

@@ -10,6 +10,15 @@ if ! command -v claude >/dev/null 2>&1; then
   exit 1
 fi
 
+profile=""
+if [ "${1:-}" = "--profile" ]; then
+  profile="${2:-}"
+  if [ -z "$profile" ] || [ ! -f "$repo_dir/profiles/$profile.txt" ]; then
+    echo "Usage: setup.sh --profile <name>, run from the project's folder. Profiles: $(ls "$repo_dir/profiles" | sed 's/\.txt$//' | tr '\n' ' ')" >&2
+    exit 1
+  fi
+fi
+
 known_marketplaces="$(claude plugin marketplace list 2>/dev/null)"
 while read -r name source || [ -n "${name:-}" ]; do
   [ -z "${name:-}" ] && continue
@@ -28,6 +37,15 @@ while read -r plugin || [ -n "${plugin:-}" ]; do
   fi
   claude plugin enable "$plugin" --scope user >/dev/null 2>&1 || true
 done <"$repo_dir/plugins.txt"
+
+if [ -n "$profile" ]; then
+  echo "Enabling the $profile profile for $PWD only"
+  while read -r plugin || [ -n "${plugin:-}" ]; do
+    [ -z "${plugin:-}" ] && continue
+    claude plugin install "$plugin" --scope local
+    claude plugin enable "$plugin" --scope local >/dev/null 2>&1 || true
+  done <"$repo_dir/profiles/$profile.txt"
+fi
 
 if grep -q '^typescript-lsp@' "$repo_dir/plugins.txt" && ! command -v typescript-language-server >/dev/null 2>&1; then
   node_major="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)"
@@ -48,16 +66,22 @@ fi
 
 echo "Checking connectors..."
 mcp_status="$(claude mcp list 2>/dev/null || true)"
-needs_login="$(grep 'Needs authentication' <<<"$mcp_status" | awk -F': ' '{print $1}' || true)"
+logins="$(grep 'Needs authentication' <<<"$mcp_status" | awk -F': ' '{print "claude mcp login " $1}' || true)"
 failed="$(grep 'Failed to connect' <<<"$mcp_status" | awk -F': ' '{print $1}' || true)"
 
-if [ -n "$needs_login" ]; then
-  echo "Connectors waiting for your login on this computer (once per computer):"
-  while read -r server; do echo "  claude mcp login $server"; done <<<"$needs_login"
+if ! command -v gh >/dev/null 2>&1; then
+  echo "GitHub CLI (gh) is not installed. Install it from https://cli.github.com, then run setup.sh again."
+elif ! gh auth status >/dev/null 2>&1; then
+  logins="${logins:+$logins$'\n'}gh auth login"
+fi
+
+if [ -n "$logins" ]; then
+  echo "Logins waiting for you on this computer (once per computer):"
+  while read -r login; do echo "  $login"; done <<<"$logins"
   if [ -t 0 ]; then
     read -r -p "Open these logins in the browser now? [y/N] " answer || answer=""
     if [ "$answer" = "y" ]; then
-      while read -r server; do claude mcp login "$server" </dev/tty || true; done <<<"$needs_login"
+      while read -r login; do bash -c "$login" </dev/tty || true; done <<<"$logins"
     fi
   fi
 fi
