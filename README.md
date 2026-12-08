@@ -4,9 +4,13 @@ My Claude Code setup: working style and plugins, the same on every computer.
 
 ## New computer
 
-Install Claude Code, sign in, and tell Claude:
+Install Claude Code, sign in, and paste this into Claude:
 
-> Set me up from https://github.com/Olosss/agent-setup and follow its SETUP.md.
+```
+Set me up from https://github.com/Olosss/agent-setup and follow its SETUP.md.
+```
+
+Claude does the rest itself. At the end it gives you a short list of logins, one terminal command each, that only you can approve in the browser.
 
 ## What's inside
 
